@@ -63,8 +63,8 @@ class CliPluginsInstall extends BaseSubCommand {
     conn.setInstanceFollowRedirects(true)
     conn.setConnectTimeout(15000)
     conn.setReadTimeout(120000)
-    val ah = apiClient().getApiKey
-    if (ah != null && ah.nonEmpty) conn.setRequestProperty("Authorization", s"Bearer $ah")
+    val ah = generateAuthHeader()
+    if (ah != null && ah.nonEmpty) conn.setRequestProperty("Authorization", ah)
 
     val sc = conn.getResponseCode
     if (sc / 100 != 2) {

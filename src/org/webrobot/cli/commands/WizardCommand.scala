@@ -1616,7 +1616,7 @@ class PythonExtWizardCommand extends BaseSubCommand with DatasetWizard with Pyth
 )
 class BrowserWizardCommand extends BaseSubCommand {
 
-  @Opt(names = Array("-o", "--output"), description = Array("File JSON di output (default: browser-probe.json)"))
+  @Opt(names = Array("-o", "--output-file"), description = Array("File JSON di output (default: browser-probe.json)"))
   private var outputFile: String = "browser-probe.json"
 
   override def startRun(): Unit = {

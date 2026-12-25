@@ -9,7 +9,7 @@ import eu.webrobot.openapi.client.{ApiClient, ApiException}
 import org.apache.commons.io.IOUtils
 import org.webrobot.cli.RunWebRobotCli
 import org.webrobot.cli.commands.models.ErrorException
-import org.webrobot.cli.openapi.OpenApiHttp
+import org.webrobot.cli.openapi.{ApiEndpoint, OpenApiHttp}
 import org.webrobot.cli.utils.DataGrid
 import WebRobot.Cli.Sdk.openapi.OpenApiSdkAdapter
 
@@ -163,6 +163,8 @@ class BaseSubCommand extends Runnable {
   protected def apiClient(): ApiClient = openApi.getApiClient
 
   protected def generateApiKeyHeader(): String = {
+    val env = System.getenv("WEBROBOT_API_KEY")
+    if (env != null && env.trim.nonEmpty) return env.trim
     try {
       if (RunWebRobotCli.config != null) {
         if (RunWebRobotCli.config.hasPath("apikey")) {
@@ -262,14 +264,13 @@ class BaseSubCommand extends Runnable {
   }
 
   protected def resolveApiEndpoint(): String = {
-    val defaultEndpoint = "https://api.webrobot.eu"
     try {
       if (RunWebRobotCli.config != null && RunWebRobotCli.config.hasPath("api_endpoint")) {
         val ep = RunWebRobotCli.config.getString("api_endpoint")
-        if (ep != null && ep.trim.nonEmpty) return ep.trim
+        return ApiEndpoint.normalize(ep)
       }
     } catch { case _: Throwable => () }
-    defaultEndpoint
+    ApiEndpoint.Default
   }
 
   protected def init(): Unit = {

@@ -81,7 +81,7 @@ object StaticOrgIdentity {
 
 final class CliConfigFromMap(values: java.util.Map[String, String], file: Path) extends CliConfig {
   override def apiEndpoint(): String =
-    Option(values.get("api_endpoint")).getOrElse("https://api.webrobot.eu")
+    Option(values.get("api_endpoint")).getOrElse(org.webrobot.cli.openapi.ApiEndpoint.Default)
   override def get(key: String): Optional[String] = Optional.ofNullable(values.get(key))
   override def configFile(): Path = file
 }

@@ -3,6 +3,13 @@ package org.webrobot.cli
 import picocli.CommandLine.{Command, Option, ScopeType}
 import org.webrobot.cli.commands.{
   RunAdminCommand,
+  RunApiCommand,
+  RunCreditsCommand,
+  RunModelsCommand,
+  RunFineTuningCommand,
+  RunChatCommand,
+  RunAgenticCommand,
+  RunAppsCommand,
   RunAgentCommand,
   RunAiProvidersCommand,
   RunAuthCommand,
@@ -30,16 +37,16 @@ import org.webrobot.cli.commands.{
   RunWizardCommand
 }
 
-/** Radice Picocli — allineata all'OpenAPI https://api.webrobot.eu/api/openapi.json (138 path). */
+/** Radice Picocli — allineata all'OpenAPI https://api.webrobot.eu/api/openapi.json */
 @Command(
   name = "webrobot",
   mixinStandardHelpOptions = true,
-  version = Array("webrobot-cli 0.3"),
+  version = Array("webrobot-cli 0.4"),
   sortOptions = false,
   description = Array(
-    "CLI WebRobot — allineata all'API https://api.webrobot.eu (spec OpenAPI 138 path).",
-    "Endpoint: chiave `api_endpoint` in config.cfg (default https://api.webrobot.eu).",
-    "Auth: `apikey` (X-API-Key) oppure `jwt` (Bearer) in config.cfg."
+    "CLI WebRobot — allineata all'API https://api.webrobot.eu.",
+    "Endpoint: chiave `api_endpoint` in config.cfg (default https://api.webrobot.eu/api).",
+    "Auth: variabile WEBROBOT_API_KEY, oppure `apikey` o `jwt` in ~/.webrobot/config.cfg o ./config.cfg."
   ),
   footer = Array(
     "",
@@ -50,6 +57,10 @@ import org.webrobot.cli.commands.{
     "  Dati:              dataset | cloud-credentials",
     "  Identità & accesso:auth | billing",
     "  Infrastruttura:    cloud | admin",
+    "  Agenti AI e app:   agentic | apps | chat",
+    "  Modelli:           models | fine-tuning",
+    "  Crediti:           credits",
+    "  Tutta l'API:       api <METODO> <percorso>",
     "  AI & estensioni:   ai-providers | python-ext",
     "  EAN sourcing:      ean info | ean status | ean upload | ean execute | ean query | ean images",
     "  Plugin factory:    plugin new | plugin add stage | plugin add resolver | plugin add action",
@@ -108,6 +119,14 @@ import org.webrobot.cli.commands.{
     classOf[RunCloudAdapterCommand],
     // CLI self-management (manage installed CLI plugin JARs)
     classOf[RunCliCommand],
+    // Piattaforma: crediti, modelli, addestramento, chat, agenti AI, app, accesso diretto all'API
+    classOf[RunCreditsCommand],
+    classOf[RunModelsCommand],
+    classOf[RunFineTuningCommand],
+    classOf[RunChatCommand],
+    classOf[RunAgenticCommand],
+    classOf[RunAppsCommand],
+    classOf[RunApiCommand],
     // Config
     classOf[RunConfigCommand],
     // Browser locale (browser-use + camoufox)

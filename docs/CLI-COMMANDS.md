@@ -15,7 +15,7 @@ Il processo carica `webrobot.api.gateway.credentials` (vedi `RunWebRobotCli.scal
 
 | Chiave | Ruolo |
 |--------|--------|
-| `api_endpoint` | Base URL dell’API (default `https://api.webrobot.eu`). Le richieste usano path assoluti tipo `/webrobot/api/...`. |
+| `api_endpoint` | Base URL dell’API (default `https://api.webrobot.eu/api`). Le richieste usano path assoluti tipo `/webrobot/api/...`. |
 | `jwt` / `bearer` / `token` | Se valorizzati, inviato header `Authorization: Bearer <valore>`. |
 | `apikey` / `apiKey` | Se non c’è Bearer, chiave API: header `X-API-Key` e `Authorization: ApiKey <valore>`. |
 
@@ -170,3 +170,36 @@ Tutti i job sono sotto progetto: `/webrobot/api/projects/id/{projectId}/jobs/...
 | `package` | Sottoinsieme degli endpoint package dello spec. |
 
 Per l’elenco completo degli endpoint generati, aprire lo stesso file OpenAPI o il `DefaultApi` generato nel modulo SDK.
+
+---
+
+## Piattaforma: agenti AI, app, modelli, crediti (dalla 0.4)
+
+I percorsi sono relativi a `/webrobot/api`. La risposta è JSON, salvo dove indicato; il messaggio di esito va sullo
+standard error, quindi l'uscita si può passare a `jq`.
+
+| Gruppo | Sottocomando | Operazione | Opzioni |
+|--------|--------------|------------|---------|
+| `agentic` | `profiles` (griglia) | GET `/agentic/profiles` | |
+| | `profile` | GET `/agentic/profiles/{id}` | `-i` |
+| | `run` | POST `/agentic/start` | `-p` profilo, `--input nome=valore` ripetibile, `--json` altri campi |
+| | `runs` | GET `/agentic/executions` | `--limit` |
+| | `status`, `logs`, `cancel` | GET, GET `/logs`, DELETE su `/agentic/{id}` | `-i`; `logs`: `--tail` |
+| | `schedules` | GET `/agentic/schedules` | |
+| | `schedule` | POST `/agentic/schedule` | `-n` nome, `-c` cron, `-p` profilo |
+| | `schedule-pause`, `schedule-resume`, `schedule-delete` | `/agentic/schedule/{nome}` | `-n` |
+| `apps` | `list` (griglia), `get`, `catalog` | GET `/vertical-apps`, `/vertical-apps/{slug}`, `/vertical-catalog` | `get`: `-s` |
+| `chat` | `quote`, `list`, `status` | GET `/tenant-chat/machine/quote`, `/tenant-chat`, `/tenant-chat/{id}` | `status`: `-i` |
+| | `create` | POST `/tenant-chat` | `-i`, `-p` profilo, `--vm-count`, `--yes` |
+| | `delete` | DELETE `/tenant-chat/{id}` | `-i` |
+| `models` | `options`, `list`, `usage` | GET `/llm-gateway/options`, `/deployments`, `/usage` | `usage`: `--hours` |
+| | `serve` | POST `/llm-gateway/deployments` | `--json` (o `@file`), `--yes` |
+| | `stop` | DELETE `/llm-gateway/deployments/{id}` | `-i` |
+| `fine-tuning` | `list`, `status` | GET `/fine-tuning`, `/fine-tuning/{id}` | `--limit`; `-i` |
+| | `start`, `cancel` | POST `/fine-tuning/{id}/start`, `/cancel` | `-i`; `start`: `--yes` |
+| `credits` | `balance`, `packs`, `usage`, `storage`, `vm-sizes` | GET `/credits/...` | `usage`: `--limit` |
+| | `checkout` | POST `/credits/checkout` | `-p` pacchetto; restituisce la pagina di pagamento |
+| `api` | (diretto) | qualunque operazione | `api METODO percorso`, `-q nome=valore`, `--json` (o `@file`) |
+
+Senza `--yes`, i comandi che accendono una macchina a pagamento avvisano ed escono con codice 2.
+La chiave si può dare con la variabile `WEBROBOT_API_KEY`, che ha la precedenza sul file di configurazione.

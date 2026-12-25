@@ -43,16 +43,15 @@ abstract class BundleBaseCommand extends BaseSubCommand {
   }
 
   protected def addAuthHeaders(conn: HttpURLConnection): Unit = {
-    val ah = apiClient().getApiKey
-    if (ah != null && ah.nonEmpty) conn.setRequestProperty("Authorization", s"Bearer $ah")
-    val custom = apiClient().getDefaultHeaderMap
-    if (custom != null) {
-      val it = custom.entrySet().iterator()
-      while (it.hasNext) {
-        val e = it.next()
-        conn.setRequestProperty(e.getKey, e.getValue)
-      }
-    }
+    val ah = generateAuthHeader()
+    if (ah != null && ah.nonEmpty) conn.setRequestProperty("Authorization", ah)
+    val ak = generateApiKeyHeader()
+    if (ak != null && ak.nonEmpty) conn.setRequestProperty("X-API-Key", ak)
+  }
+
+  protected def printNode(node: JsonNode): Unit = {
+    if (node == null) { println("(empty response)"); return }
+    println(apiClient().getObjectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(node))
   }
 }
 

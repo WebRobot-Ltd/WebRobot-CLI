@@ -2,27 +2,23 @@
 #   https://github.com/WebRobot-Ltd/WebRobot-CLI/releases/latest/download/webrobot-cli-uber.jar
 # (funziona se l'asset si chiama esattamente webrobot-cli-uber.jar nella release più recente)
 #
-# La CLI risolve webrobot.eu:org.webrobot.sdk da Maven Central (nessun secret GPR necessario
-# dopo che lo SDK è pubblicato su Central).
+# Parte spingendo un tag v<versione>, oppure a mano. Lo SDK Java arriva da JitPack (versione nel pom.xml).
 #
 name: Release CLI uber-jar
 
 on:
+  push:
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       release_tag:
         description: "Tag release GitHub (es. v0.3.12). La release viene creata/aggiornata con questo tag."
         required: true
         type: string
-      webrobot_sdk_version:
-        description: "Versione Maven SDK su Central (-Dwebrobot.sdk.depversion)"
-        required: true
-        default: "0.3.10"
-        type: string
       cli_revision:
         description: "Versione Maven del modulo CLI (-Drevision)"
         required: true
-        default: "0.3.12"
+        default: "0.4.0"
         type: string
 
 permissions:
@@ -41,11 +37,14 @@ jobs:
           cache: maven
 
       - name: Build uber-jar
+        env:
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+          CLI_REVISION: ${{ inputs.cli_revision }}
         run: |
+          REVISION="${CLI_REVISION:-${TAG#v}}"
           mvn -B -ntp package -DskipTests \
-            "-Drevision=${{ inputs.cli_revision }}" \
-            "-Dwebrobot.sdk.depversion=${{ inputs.webrobot_sdk_version }}"
-          UBER="$(ls target/org.webrobot.eu.spark.job-*-uber.jar | head -1)"
+            "-Drevision=${REVISION}"
+          UBER="$(ls target/webrobot-cli-*-uber.jar | head -1)"
           test -n "$UBER"
           cp -f "$UBER" target/webrobot-cli-uber.jar
           ls -la target/webrobot-cli-uber.jar
@@ -53,8 +52,8 @@ jobs:
       - name: Upload release asset
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.release_tag }}
-          name: WebRobot CLI ${{ inputs.release_tag }}
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          name: WebRobot CLI ${{ inputs.release_tag || github.ref_name }}
           files: target/webrobot-cli-uber.jar
           generate_release_notes: true
         env:

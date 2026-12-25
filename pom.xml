@@ -130,6 +130,7 @@
             <plugin>
                 <groupId>net.alchim31.maven</groupId>
                 <artifactId>scala-maven-plugin</artifactId>
+                <version>4.10.2</version>
                 <configuration>
                     <addScalacArgs>-target:jvm-1.8</addScalacArgs>
                 </configuration>
@@ -231,6 +232,13 @@
         </dependency>
 
 
+
+        <!-- Nessun log delle librerie sulla riga di comando -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-nop</artifactId>
+            <version>1.7.36</version>
+        </dependency>
 
         <!-- Test Scopes -->
         <dependency>

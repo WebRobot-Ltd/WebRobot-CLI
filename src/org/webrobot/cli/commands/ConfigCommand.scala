@@ -173,7 +173,7 @@ class RunConfigInitCommand extends Runnable {
     }
 
     val apikey      = prompt("WebRobot API key (wr-...)",         "apikey",            "",                          mask = true)
-    val endpoint    = prompt("API endpoint",                       "api_endpoint",      "https://api.webrobot.eu",   mask = false)
+    val endpoint    = prompt("API endpoint",                       "api_endpoint",      "https://api.webrobot.eu/api",   mask = false)
     val provider    = prompt("Provider LLM (anthropic/openai/groq/togetherai)", "llm_provider", "anthropic", mask = false)
     val anthropic   = prompt("Anthropic API key  (console.anthropic.com)", "anthropic_api_key", "", mask = true)
     val openai      = prompt("OpenAI API key     (platform.openai.com)",   "openai_api_key",    "", mask = true)

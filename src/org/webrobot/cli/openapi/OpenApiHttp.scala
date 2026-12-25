@@ -29,6 +29,9 @@ object OpenApiHttp {
   def putJson(c: ApiClient, path: String, body: AnyRef): JsonNode =
     invoke(c, "PUT", path, emptyColl, "", body)
 
+  def request(c: ApiClient, method: String, path: String, queryParams: util.List[Pair], body: AnyRef): JsonNode =
+    invoke(c, method, path, queryParams, "", body)
+
   def pairs(c: ApiClient, tuples: (String, AnyRef)*): util.List[Pair] = {
     val out = new util.ArrayList[Pair]()
     tuples.foreach {

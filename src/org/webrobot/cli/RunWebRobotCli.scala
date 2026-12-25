@@ -27,14 +27,14 @@ object RunWebRobotCli extends App {
       else if (local.exists())                              (ConfigFactory.parseFile(local),              local)
       else if (getClass.getResource("/config.cfg") != null) (ConfigFactory.parseResources("config.cfg"),  null)
       else (ConfigFactory.parseString(
-        """webrobot.api.gateway { credentials { apikey = "" api_endpoint = "https://api.webrobot.eu" } }"""), null)
+        """webrobot.api.gateway { credentials { apikey = "" api_endpoint = "https://api.webrobot.eu/api" } }"""), null)
     resolvedConfigFile = file
     ConfigFactory.load(root).getConfig("webrobot.api.gateway").getConfig("credentials")
   }
 
   private def buildPluginContext(creds: Config,
                                   output: ConsoleOutputFormatter): eu.webrobot.cli.sdk.WebroCliContext = {
-    val endpoint = if (creds.hasPath("api_endpoint")) creds.getString("api_endpoint") else "https://api.webrobot.eu"
+    val endpoint = org.webrobot.cli.openapi.ApiEndpoint.normalize(if (creds.hasPath("api_endpoint")) creds.getString("api_endpoint") else "")
     val apiKey   = if (creds.hasPath("apikey"))       creds.getString("apikey")       else ""
     val jwt      = if (creds.hasPath("jwt"))          creds.getString("jwt")          else ""
 

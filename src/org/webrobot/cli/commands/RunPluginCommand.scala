@@ -40,7 +40,7 @@ class PluginNewCommand extends Runnable {
   @Option(names = Array("-g", "--group"), description = Array("Group ID Maven (default: eu.webrobot.plugins)"))
   private var groupId: String = "eu.webrobot.plugins"
 
-  @Option(names = Array("-o", "--output"), description = Array("Directory di output (default: ./<pluginName>)"))
+  @Option(names = Array("-o", "--output-file"), description = Array("Directory di output (default: ./<pluginName>)"))
   private var outputDir: String = ""
 
   @Option(names = Array("--sdk-version"), description = Array("Versione webrobot-plugin-sdk (default: latest)"))

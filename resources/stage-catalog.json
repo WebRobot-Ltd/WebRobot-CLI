@@ -7,8 +7,18 @@
       "category": "crawling",
       "description": "Breadth-first link discovery and crawling",
       "args": [
-        { "name": "selector", "type": "string", "required": true, "description": "CSS selector for links (or $column reference)" },
-        { "name": "depth", "type": "int", "required": false, "description": "Maximum crawl depth (default: 1)" }
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "description": "CSS selector for links (or $column reference)"
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "required": false,
+          "description": "Maximum crawl depth (default: 1)"
+        }
       ],
       "example": "- stage: explore\n  args: [\"a.category-link\", 2]"
     },
@@ -18,32 +28,66 @@
       "category": "crawling",
       "description": "Follow links for each row using HTTP (wget)",
       "args": [
-        { "name": "selector", "type": "string", "required": true, "description": "CSS selector for links (or $column reference)" },
-        { "name": "joinType", "type": "string", "required": false, "description": "Inner or LeftOuter (default: LeftOuter)" }
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "description": "CSS selector for links (or $column reference)"
+        },
+        {
+          "name": "joinType",
+          "type": "string",
+          "required": false,
+          "description": "Inner or LeftOuter (default: LeftOuter)"
+        }
       ],
       "example": "- stage: join\n  args: [\"a.product-link\", \"LeftOuter\"]"
     },
     {
       "name": "wgetJoin",
-      "aliases": ["wget_join"],
+      "aliases": [
+        "wget_join"
+      ],
       "extensionType": "source",
       "category": "crawling",
       "description": "Follow links using the wgetJoin primitive",
       "args": [
-        { "name": "selector", "type": "string", "required": true, "description": "CSS selector for links" },
-        { "name": "joinType", "type": "string", "required": false, "description": "Inner or LeftOuter (default: LeftOuter)" }
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "description": "CSS selector for links"
+        },
+        {
+          "name": "joinType",
+          "type": "string",
+          "required": false,
+          "description": "Inner or LeftOuter (default: LeftOuter)"
+        }
       ],
       "example": "- stage: wgetJoin\n  args: [\"a.detail-link\", \"LeftOuter\"]"
     },
     {
       "name": "wgetExplore",
-      "aliases": ["wget_explore"],
+      "aliases": [
+        "wget_explore"
+      ],
       "extensionType": "source",
       "category": "crawling",
       "description": "Breadth-first crawling using the wgetExplore primitive",
       "args": [
-        { "name": "selector", "type": "string", "required": true, "description": "CSS selector for links" },
-        { "name": "depth", "type": "int", "required": false, "description": "Maximum depth (default: 1)" }
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "description": "CSS selector for links"
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "required": false,
+          "description": "Maximum depth (default: 1)"
+        }
       ],
       "example": "- stage: wgetExplore\n  args: [\"li.next a\", 2]"
     },
@@ -53,18 +97,30 @@
       "category": "crawling",
       "description": "Fetch a URL from a column using browser automation (JavaScript-rendered)",
       "args": [
-        { "name": "urlExtractor", "type": "string", "required": false, "description": "URL extractor column (default: $url)" }
+        {
+          "name": "urlExtractor",
+          "type": "string",
+          "required": false,
+          "description": "URL extractor column (default: $url)"
+        }
       ],
       "example": "- stage: visit\n  args: [\"$url\"]"
     },
     {
       "name": "wget",
-      "aliases": ["fetch"],
+      "aliases": [
+        "fetch"
+      ],
       "extensionType": "source",
       "category": "crawling",
       "description": "Fetch a URL from a column using HTTP",
       "args": [
-        { "name": "urlExtractor", "type": "string", "required": false, "description": "URL extractor column (default: $url)" }
+        {
+          "name": "urlExtractor",
+          "type": "string",
+          "required": false,
+          "description": "URL extractor column (default: $url)"
+        }
       ],
       "example": "- stage: wget\n  args: [\"$url\"]"
     },
@@ -74,8 +130,18 @@
       "category": "crawling",
       "description": "Follow links using browser automation for each row",
       "args": [
-        { "name": "selector", "type": "string", "required": true, "description": "Selector or $column containing URLs" },
-        { "name": "joinType", "type": "string", "required": false, "description": "Inner or LeftOuter (default: LeftOuter)" }
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "description": "Selector or $column containing URLs"
+        },
+        {
+          "name": "joinType",
+          "type": "string",
+          "required": false,
+          "description": "Inner or LeftOuter (default: LeftOuter)"
+        }
       ],
       "example": "- stage: visitJoin\n  args: [\"a.product-link\", \"LeftOuter\"]"
     },
@@ -85,8 +151,18 @@
       "category": "crawling",
       "description": "Breadth-first crawling using browser automation",
       "args": [
-        { "name": "selector", "type": "string", "required": true, "description": "Selector or $column containing URLs" },
-        { "name": "depth", "type": "int", "required": false, "description": "Maximum depth (default: 1)" }
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "description": "Selector or $column containing URLs"
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "required": false,
+          "description": "Maximum depth (default: 1)"
+        }
       ],
       "example": "- stage: visitExplore\n  args: [\"li.next a\", 2]"
     },
@@ -96,19 +172,36 @@
       "category": "extraction",
       "description": "Extract fields using selector-map configuration",
       "args": [
-        { "name": "extractors", "type": "list<map>", "required": true, "description": "List of {selector, method, as} extractor maps" }
+        {
+          "name": "extractors",
+          "type": "list<map>",
+          "required": true,
+          "description": "List of {selector, method, as} extractor maps"
+        }
       ],
       "example": "- stage: extract\n  args:\n    - { selector: \"h1\", method: \"text\", as: \"title\" }\n    - { selector: \"span.price\", method: \"price\", as: \"price_numeric\" }"
     },
     {
       "name": "flatSelect",
-      "aliases": ["widen"],
+      "aliases": [
+        "widen"
+      ],
       "extensionType": "transformation",
       "category": "extraction",
       "description": "Segment HTML block and create one row per segment (requires example-plugin)",
       "args": [
-        { "name": "segmentSelector", "type": "string", "required": true, "description": "CSS selector for segments" },
-        { "name": "extractors", "type": "list<map>", "required": false, "description": "Extractor maps applied inside each segment" }
+        {
+          "name": "segmentSelector",
+          "type": "string",
+          "required": true,
+          "description": "CSS selector for segments"
+        },
+        {
+          "name": "extractors",
+          "type": "list<map>",
+          "required": false,
+          "description": "Extractor maps applied inside each segment"
+        }
       ],
       "example": "- stage: flatSelect\n  args:\n    - \"div.product\"\n    - - { selector: \"h3\", method: \"text\", as: \"name\" }"
     },
@@ -118,46 +211,102 @@
       "category": "intelligent",
       "description": "Like explore, but uses LLM to infer selector from natural language prompt",
       "args": [
-        { "name": "prompt", "type": "string", "required": true, "description": "Natural language description of target links" },
-        { "name": "depth", "type": "int", "required": false, "description": "Maximum depth (default: 1)" }
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": "Natural language description of target links"
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "required": false,
+          "description": "Maximum depth (default: 1)"
+        }
       ],
       "example": "- stage: intelligent_explore\n  args: [\"category links\", 2]"
     },
     {
       "name": "intelligent_join",
-      "aliases": ["intelligentJoin"],
+      "aliases": [
+        "intelligentJoin"
+      ],
       "extensionType": "transformation",
       "category": "intelligent",
       "description": "Join with LLM-inferred selector and actions",
       "args": [
-        { "name": "selectorPrompt", "type": "string", "required": false, "description": "Selector prompt or 'auto'" },
-        { "name": "actionPrompt", "type": "string", "required": false, "description": "Action prompt or 'none'" },
-        { "name": "limit", "type": "int", "required": false, "description": "Maximum rows to join" }
+        {
+          "name": "selectorPrompt",
+          "type": "string",
+          "required": false,
+          "description": "Selector prompt or 'auto'"
+        },
+        {
+          "name": "actionPrompt",
+          "type": "string",
+          "required": false,
+          "description": "Action prompt or 'none'"
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "required": false,
+          "description": "Maximum rows to join"
+        }
       ],
       "example": "- stage: intelligent_join\n  args: [\"auto\", \"click product link\", 20]"
     },
     {
       "name": "intelligent_wget_explore",
-      "aliases": ["intelligentWgetExplore"],
+      "aliases": [
+        "intelligentWgetExplore"
+      ],
       "extensionType": "transformation",
       "category": "intelligent",
       "description": "Like intelligent_explore but uses HTTP-only (Wget) fetching instead of the browser. For static SERPs where the LLM doesn't need a JS-rendered DOM.",
       "args": [
-        { "name": "prompt", "type": "string", "required": true, "description": "Natural language description of target links" },
-        { "name": "depth", "type": "int", "required": false, "description": "Maximum depth (default: 1)" },
-        { "name": "maxLinks", "type": "int", "required": false, "description": "Cap on links per parent row" }
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": "Natural language description of target links"
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "required": false,
+          "description": "Maximum depth (default: 1)"
+        },
+        {
+          "name": "maxLinks",
+          "type": "int",
+          "required": false,
+          "description": "Cap on links per parent row"
+        }
       ],
       "example": "- stage: intelligent_wget_explore\n  args: [\"next page link at the bottom of the catalogue\", 1, 10]"
     },
     {
       "name": "intelligent_wget_join",
-      "aliases": ["intelligentWgetJoin"],
+      "aliases": [
+        "intelligentWgetJoin"
+      ],
       "extensionType": "transformation",
       "category": "intelligent",
       "description": "Like intelligent_join but uses HTTP-only (Wget) fetching for detail pages instead of the browser. Big cost win on static detail pages.",
       "args": [
-        { "name": "selectorPrompt", "type": "string", "required": false, "description": "Selector prompt or 'auto'" },
-        { "name": "limit", "type": "int", "required": false, "description": "Maximum rows to join" }
+        {
+          "name": "selectorPrompt",
+          "type": "string",
+          "required": false,
+          "description": "Selector prompt or 'auto'"
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "required": false,
+          "description": "Maximum rows to join"
+        }
       ],
       "example": "- stage: intelligent_wget_join\n  args: [\"the link to each book detail page\", 10]"
     },
@@ -167,21 +316,48 @@
       "category": "intelligent",
       "description": "LLM extraction on HTML block with chunking, produces multiple columns",
       "args": [
-        { "name": "prompt", "type": "string", "required": true, "description": "Extraction prompt" },
-        { "name": "prefix", "type": "string", "required": false, "description": "Output column prefix" }
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": "Extraction prompt"
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false,
+          "description": "Output column prefix"
+        }
       ],
       "example": "- stage: iextract\n  args: [\"Extract product title, price and sku\", \"prod_\"]"
     },
     {
       "name": "intelligent_flatSelect",
-      "aliases": ["intelligentFlatSelect"],
+      "aliases": [
+        "intelligentFlatSelect"
+      ],
       "extensionType": "transformation",
       "category": "intelligent",
       "description": "Segmentation and multi-row extraction with LLM-inferred selector (uses template caching + RoadRunner)",
       "args": [
-        { "name": "segmentPrompt", "type": "string", "required": true, "description": "Segmentation prompt or CSS selector" },
-        { "name": "extractionPrompt", "type": "string", "required": true, "description": "Extraction prompt" },
-        { "name": "prefix", "type": "string", "required": false, "description": "Output column prefix" }
+        {
+          "name": "segmentPrompt",
+          "type": "string",
+          "required": true,
+          "description": "Segmentation prompt or CSS selector"
+        },
+        {
+          "name": "extractionPrompt",
+          "type": "string",
+          "required": true,
+          "description": "Extraction prompt"
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false,
+          "description": "Output column prefix"
+        }
       ],
       "example": "- stage: intelligent_flatSelect\n  args: [\"product cards\", \"extract name and price\", \"product\"]"
     },
@@ -191,9 +367,24 @@
       "category": "intelligent",
       "description": "LLM-powered ad-hoc extraction from an HTML field (row transform)",
       "args": [
-        { "name": "inputField", "type": "string", "required": true, "description": "Input field containing HTML/text" },
-        { "name": "query", "type": "string", "required": true, "description": "Extraction query/prompt" },
-        { "name": "outputField", "type": "string", "required": true, "description": "Output field name" }
+        {
+          "name": "inputField",
+          "type": "string",
+          "required": true,
+          "description": "Input field containing HTML/text"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Extraction query/prompt"
+        },
+        {
+          "name": "outputField",
+          "type": "string",
+          "required": true,
+          "description": "Output field name"
+        }
       ],
       "example": "- stage: intelligentExtract\n  args: [\"description_html\", \"Extract brand and model\", \"llm_json\"]"
     },
@@ -211,7 +402,12 @@
       "category": "utility",
       "description": "Debug helper; writes _echo column",
       "args": [
-        { "name": "message", "type": "string", "required": false, "description": "Message to write to _echo column" }
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "description": "Message to write to _echo column"
+        }
       ],
       "example": "- stage: echo\n  args: [\"hello\"]"
     },
@@ -229,7 +425,12 @@
       "category": "utility",
       "description": "Save the current dataset under a label for multi-source composition",
       "args": [
-        { "name": "label", "type": "string", "required": true, "description": "Label to store the dataset under" }
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Label to store the dataset under"
+        }
       ],
       "example": "- stage: store\n  args: [\"source_a\"]"
     },
@@ -243,12 +444,19 @@
     },
     {
       "name": "union_with",
-      "aliases": ["unionWith"],
+      "aliases": [
+        "unionWith"
+      ],
       "extensionType": "transformation",
       "category": "utility",
       "description": "Union the current dataset with one or more stored labels",
       "args": [
-        { "name": "labels", "type": "varargs<string>", "required": true, "description": "One or more stored dataset labels to union" }
+        {
+          "name": "labels",
+          "type": "varargs<string>",
+          "required": true,
+          "description": "One or more stored dataset labels to union"
+        }
       ],
       "example": "- stage: union_with\n  args: [\"source_a\", \"source_b\"]"
     },
@@ -258,7 +466,12 @@
       "category": "utility",
       "description": "Deduplicate rows. With no args: full-row distinct. With args: deduplicate by key columns",
       "args": [
-        { "name": "keys", "type": "varargs<string>", "required": false, "description": "Key column names (empty = full-row distinct)" }
+        {
+          "name": "keys",
+          "type": "varargs<string>",
+          "required": false,
+          "description": "Key column names (empty = full-row distinct)"
+        }
       ],
       "example": "- stage: dedup\n  args: [\"sku\", \"source\"]"
     },
@@ -268,7 +481,12 @@
       "category": "utility",
       "description": "Keep only rows whose country field is in the allowed list",
       "args": [
-        { "name": "countryCodes", "type": "varargs<string>", "required": true, "description": "Allowed ISO country codes" }
+        {
+          "name": "countryCodes",
+          "type": "varargs<string>",
+          "required": true,
+          "description": "Allowed ISO country codes"
+        }
       ],
       "example": "- stage: filter_country\n  args: [\"IT\", \"FR\"]"
     },
@@ -278,7 +496,12 @@
       "category": "analytics",
       "description": "LLM-based sentiment + named-entity analysis (calls Groq when GROQ_API_KEY is present, else a small IT/EN lexicon fallback). Adds EXACTLY these columns: `sentiment` (numeric score), `polarity` (positive|negative|neutral), `entities`, `count` (=1). It does NOT create <field>_sentiment_score or <field>_sentiment_label — referencing those fails with UNRESOLVED_COLUMN.",
       "args": [
-        { "name": "textField", "type": "string", "required": false, "description": "Text field name (default: message)" }
+        {
+          "name": "textField",
+          "type": "string",
+          "required": false,
+          "description": "Text field name (default: message)"
+        }
       ],
       "example": "- stage: sentiment\n  args: [\"message\"]"
     },
@@ -288,7 +511,12 @@
       "category": "analytics",
       "description": "Reduce-by-key aggregation; sums sentiment and count by key",
       "args": [
-        { "name": "groupField", "type": "string", "required": false, "description": "Group field name (default: entity)" }
+        {
+          "name": "groupField",
+          "type": "string",
+          "required": false,
+          "description": "Group field name (default: entity)"
+        }
       ],
       "example": "- stage: aggregatesentiment\n  args: [\"country\"]"
     },
@@ -298,7 +526,12 @@
       "category": "analytics",
       "description": "Group-by-key and compute average sentiment into avg_sentiment",
       "args": [
-        { "name": "groupField", "type": "string", "required": false, "description": "Group field name (default: entity)" }
+        {
+          "name": "groupField",
+          "type": "string",
+          "required": false,
+          "description": "Group field name (default: entity)"
+        }
       ],
       "example": "- stage: avg_sentiment_by_key\n  args: [\"country\"]"
     },
@@ -308,7 +541,12 @@
       "category": "analytics",
       "description": "Macro-stage: runs sentiment, derives month from date, then aggregates by month",
       "args": [
-        { "name": "textField", "type": "string", "required": false, "description": "Text field name (default: message)" }
+        {
+          "name": "textField",
+          "type": "string",
+          "required": false,
+          "description": "Text field name (default: message)"
+        }
       ],
       "example": "- stage: sentiment_monthly\n  args: [\"message\"]"
     },
@@ -326,7 +564,12 @@
       "category": "io",
       "description": "Load a CSV file into the pipeline (creates new dataset)",
       "args": [
-        { "name": "pathOrOptions", "type": "string|map", "required": true, "description": "Path string or {path, header, inferSchema, ...} map" }
+        {
+          "name": "pathOrOptions",
+          "type": "string|map",
+          "required": true,
+          "description": "Path string or {path, header, inferSchema, ...} map"
+        }
       ],
       "example": "- stage: load_csv\n  args:\n    - { path: \"s3a://bucket/input.csv\", header: \"true\", inferSchema: \"true\" }"
     },
@@ -336,8 +579,18 @@
       "category": "io",
       "description": "Save current dataset as CSV and continue pipeline",
       "args": [
-        { "name": "outputPath", "type": "string", "required": true, "description": "Output path" },
-        { "name": "mode", "type": "string", "required": false, "description": "overwrite|append|errorifexists|ignore (default: overwrite)" }
+        {
+          "name": "outputPath",
+          "type": "string",
+          "required": true,
+          "description": "Output path"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "description": "overwrite|append|errorifexists|ignore (default: overwrite)"
+        }
       ],
       "example": "- stage: save_csv\n  args: [\"s3a://bucket/out/\", \"overwrite\"]"
     },
@@ -347,18 +600,30 @@
       "category": "io",
       "description": "Load multiple datasets and union them by column name (allowMissingColumns=true)",
       "args": [
-        { "name": "sources", "type": "varargs<map>", "required": true, "description": "Source spec maps: {format, path, options}" }
+        {
+          "name": "sources",
+          "type": "varargs<map>",
+          "required": true,
+          "description": "Source spec maps: {format, path, options}"
+        }
       ],
       "example": "- stage: load_union\n  args:\n    - { format: \"csv\", path: \"s3a://bucket/a.csv\", options: { header: \"true\" } }\n    - { format: \"csv\", path: \"s3a://bucket/b.csv\", options: { header: \"true\" } }"
     },
     {
       "name": "unionByName",
-      "aliases": ["union_by_name"],
+      "aliases": [
+        "union_by_name"
+      ],
       "extensionType": "transformation",
       "category": "io",
       "description": "Union the current dataset with external datasets loaded from specs",
       "args": [
-        { "name": "sources", "type": "varargs<map>", "required": true, "description": "Source spec maps: {format, path}" }
+        {
+          "name": "sources",
+          "type": "varargs<map>",
+          "required": true,
+          "description": "Source spec maps: {format, path}"
+        }
       ],
       "example": "- stage: unionByName\n  args:\n    - { format: \"delta\", path: \"s3a://bucket/upstream_delta/\" }"
     },
@@ -367,7 +632,14 @@
       "extensionType": "source",
       "category": "io",
       "description": "Load an Avro file into the pipeline",
-      "args": [{ "name": "path", "type": "string|map", "required": true, "description": "Path or options map" }],
+      "args": [
+        {
+          "name": "path",
+          "type": "string|map",
+          "required": true,
+          "description": "Path or options map"
+        }
+      ],
       "example": "- stage: load_avro\n  args: [\"s3a://bucket/data.avro\"]"
     },
     {
@@ -375,7 +647,14 @@
       "extensionType": "source",
       "category": "io",
       "description": "Load a Delta Lake table into the pipeline",
-      "args": [{ "name": "path", "type": "string|map", "required": true, "description": "Path or options map" }],
+      "args": [
+        {
+          "name": "path",
+          "type": "string|map",
+          "required": true,
+          "description": "Path or options map"
+        }
+      ],
       "example": "- stage: load_delta\n  args: [\"s3a://bucket/delta/\"]"
     },
     {
@@ -383,7 +662,14 @@
       "extensionType": "source",
       "category": "io",
       "description": "Load an Apache Iceberg table into the pipeline",
-      "args": [{ "name": "path", "type": "string|map", "required": true, "description": "Path or options map" }],
+      "args": [
+        {
+          "name": "path",
+          "type": "string|map",
+          "required": true,
+          "description": "Path or options map"
+        }
+      ],
       "example": "- stage: load_iceberg\n  args: [\"catalog.db.table\"]"
     },
     {
@@ -391,7 +677,14 @@
       "extensionType": "source",
       "category": "io",
       "description": "Load a BigQuery table into the pipeline",
-      "args": [{ "name": "tableOrOptions", "type": "string|map", "required": true, "description": "Table name or {table, ...} options map" }],
+      "args": [
+        {
+          "name": "tableOrOptions",
+          "type": "string|map",
+          "required": true,
+          "description": "Table name or {table, ...} options map"
+        }
+      ],
       "example": "- stage: load_bigquery\n  args: [\"project.dataset.table\"]"
     },
     {
@@ -399,7 +692,14 @@
       "extensionType": "source",
       "category": "io",
       "description": "Load a MongoDB collection into the pipeline",
-      "args": [{ "name": "options", "type": "map", "required": true, "description": "{uri, database, collection} options map" }],
+      "args": [
+        {
+          "name": "options",
+          "type": "map",
+          "required": true,
+          "description": "{uri, database, collection} options map"
+        }
+      ],
       "example": "- stage: load_mongodb\n  args:\n    - { uri: \"mongodb://host:27017\", database: \"mydb\", collection: \"products\" }"
     },
     {
@@ -407,80 +707,197 @@
       "extensionType": "source",
       "category": "io",
       "description": "Load from a Kafka topic into the pipeline",
-      "args": [{ "name": "options", "type": "map", "required": true, "description": "{kafka.bootstrap.servers, subscribe, ...} options map" }],
+      "args": [
+        {
+          "name": "options",
+          "type": "map",
+          "required": true,
+          "description": "{kafka.bootstrap.servers, subscribe, ...} options map"
+        }
+      ],
       "example": "- stage: load_kafka\n  args:\n    - { \"kafka.bootstrap.servers\": \"broker:9092\", subscribe: \"my-topic\" }"
     },
     {
       "name": "searchEngine",
-      "aliases": ["search"],
+      "aliases": [
+        "search"
+      ],
       "extensionType": "source",
       "category": "external-api",
       "description": "Search by EAN using a provider (Google Custom Search / Bing) and optionally enrich results",
       "args": [
-        { "name": "config", "type": "map", "required": true, "description": "{provider, ean, num_results, image_search, enrich, api_key, cx, as}" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{provider, ean, num_results, image_search, enrich, api_key, cx, as}"
+        }
       ],
       "example": "- stage: searchEngine\n  args:\n    - provider: \"google\"\n      ean: \"$ean\"\n      num_results: 10"
     },
     {
       "name": "socialAPI",
-      "aliases": ["social"],
+      "aliases": [
+        "social"
+      ],
       "extensionType": "source",
       "category": "external-api",
       "description": "Fetch JSON from social/financial APIs with auth via header or query param",
       "args": [
-        { "name": "config", "type": "map", "required": true, "description": "{provider, endpoint, params, auth_token, method, body, as}" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{provider, endpoint, params, auth_token, method, body, as}"
+        }
       ],
       "example": "- stage: socialAPI\n  args:\n    - provider: \"twitter\"\n      endpoint: \"tweets/search/recent\"\n      auth_token: \"${TWITTER_BEARER_TOKEN}\"\n      as: \"tweets_json\""
     },
     {
       "name": "eurostatAPI",
-      "aliases": ["eurostat", "macroEU"],
+      "aliases": [
+        "eurostat",
+        "macroEU"
+      ],
       "extensionType": "source",
       "category": "external-api",
       "description": "Fetch Eurostat REST API JSON",
       "args": [
-        { "name": "config", "type": "map", "required": true, "description": "{dataset, filters, params, as}" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{dataset, filters, params, as}"
+        }
       ],
       "example": "- stage: eurostatAPI\n  args:\n    - { dataset: \"nama_10_gdp\", as: \"gdp_data\" }"
     },
     {
       "name": "istatAPI",
-      "aliases": ["istat", "macroIT"],
+      "aliases": [
+        "istat",
+        "macroIT"
+      ],
       "extensionType": "source",
       "category": "external-api",
       "description": "Fetch ISTAT SDMX JSON",
       "args": [
-        { "name": "config", "type": "map", "required": true, "description": "{flow, key, provider, params, as}" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{flow, key, provider, params, as}"
+        }
       ],
       "example": "- stage: istatAPI\n  args:\n    - { flow: \"DCCN_TNA\", as: \"national_accounts\" }"
     },
-    { "name": "oecdAPI",         "aliases": ["oecd", "macroOECD"], "extensionType": "source", "category": "external-api",
+    {
+      "name": "oecdAPI",
+      "aliases": [
+        "oecd",
+        "macroOECD"
+      ],
+      "extensionType": "source",
+      "category": "external-api",
       "description": "Fetch OECD SDMX-JSON statistics (international macro). Public, no API key.",
-      "args": [{ "name": "config", "type": "map", "required": true, "description": "{dataset, filter, params, as}" }],
-      "example": "- stage: oecdAPI\n  args:\n    - { dataset: \"MEI_FIN\", filter: \"IRSTCI.ITA.M\", as: \"oecd_short_rates\" }" },
-    { "name": "worldBankAPI",    "aliases": ["worldbank", "macroWB"], "extensionType": "source", "category": "external-api",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{dataset, filter, params, as}"
+        }
+      ],
+      "example": "- stage: oecdAPI\n  args:\n    - { dataset: \"MEI_FIN\", filter: \"IRSTCI.ITA.M\", as: \"oecd_short_rates\" }"
+    },
+    {
+      "name": "worldBankAPI",
+      "aliases": [
+        "worldbank",
+        "macroWB"
+      ],
+      "extensionType": "source",
+      "category": "external-api",
       "description": "Fetch World Bank Open Data indicators. Public, no API key. PARTITIONED: driver probe on page=1 reads meta.pages, then fans out 1 Spookystuff trace per page across executors (HTTP equivalent of Spark JDBC partitionColumn + numPartitions).",
-      "args": [{ "name": "config", "type": "map", "required": true, "description": "{country (ISO-3 or all), indicator, per_page (default 1000, max 32500), numPartitions (optional cap), params: {date: '1960:2024'}, as}" }],
-      "example": "- stage: worldBankAPI\n  args:\n    - { country: \"all\", indicator: \"NY.GDP.MKTP.CD\", per_page: 1000, numPartitions: 16, params: { date: \"1960:2024\" }, as: \"wb_gdp\" }" },
-    { "name": "fredAPI",         "aliases": ["fred", "macroUS"], "extensionType": "source", "category": "external-api",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{country (ISO-3 or all), indicator, per_page (default 1000, max 32500), numPartitions (optional cap), params: {date: '1960:2024'}, as}"
+        }
+      ],
+      "example": "- stage: worldBankAPI\n  args:\n    - { country: \"all\", indicator: \"NY.GDP.MKTP.CD\", per_page: 1000, numPartitions: 16, params: { date: \"1960:2024\" }, as: \"wb_gdp\" }"
+    },
+    {
+      "name": "fredAPI",
+      "aliases": [
+        "fred",
+        "macroUS"
+      ],
+      "extensionType": "source",
+      "category": "external-api",
       "description": "Fetch FRED (St. Louis Fed) US macro series. Requires FRED_API_KEY or cloud_credentials provider=fred.",
-      "args": [{ "name": "config", "type": "map", "required": true, "description": "{series, endpoint?, api_key?, params, as}" }],
-      "example": "- stage: fredAPI\n  args:\n    - { series: \"GDPC1\", params: { observation_start: \"2018-01-01\" }, as: \"fred_gdp\" }" },
-    { "name": "bancaItaliaAPI",  "aliases": ["bancaitalia", "bdi"], "extensionType": "source", "category": "external-api",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{series, endpoint?, api_key?, params, as}"
+        }
+      ],
+      "example": "- stage: fredAPI\n  args:\n    - { series: \"GDPC1\", params: { observation_start: \"2018-01-01\" }, as: \"fred_gdp\" }"
+    },
+    {
+      "name": "bancaItaliaAPI",
+      "aliases": [
+        "bancaitalia",
+        "bdi"
+      ],
+      "extensionType": "source",
+      "category": "external-api",
       "description": "Fetch Banca d'Italia Infostat SDMX 2.1. Public, no API key.",
-      "args": [{ "name": "config", "type": "map", "required": true, "description": "{flow, key, params: {startPeriod, endPeriod, format: jsondata}, as}" }],
-      "example": "- stage: bancaItaliaAPI\n  args:\n    - { flow: \"BIP_PUB__BPM6\", key: \"M.IT....\", as: \"bdi_bpm6\" }" },
-    { "name": "overpassAPI",     "aliases": ["overpass", "osm"], "extensionType": "source", "category": "external-api",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{flow, key, params: {startPeriod, endPeriod, format: jsondata}, as}"
+        }
+      ],
+      "example": "- stage: bancaItaliaAPI\n  args:\n    - { flow: \"BIP_PUB__BPM6\", key: \"M.IT....\", as: \"bdi_bpm6\" }"
+    },
+    {
+      "name": "overpassAPI",
+      "aliases": [
+        "overpass",
+        "osm"
+      ],
+      "extensionType": "source",
+      "category": "external-api",
       "description": "OpenStreetMap Overpass QL query, JSON output. Public, rate-limited ~10k queries/day per IP.",
-      "args": [{ "name": "config", "type": "map", "required": true, "description": "{query: Overpass QL string, as}" }],
-      "example": "- stage: overpassAPI\n  args:\n    - { query: \"[out:json]; area['ISO3166-1'='IT'][admin_level=2]->.it; node['amenity'='hospital'](area.it); out tags;\", as: \"osm_hospitals\" }" },
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{query: Overpass QL string, as}"
+        }
+      ],
+      "example": "- stage: overpassAPI\n  args:\n    - { query: \"[out:json]; area['ISO3166-1'='IT'][admin_level=2]->.it; node['amenity'='hospital'](area.it); out tags;\", as: \"osm_hospitals\" }"
+    },
     {
       "name": "enrichMatchingScore",
       "extensionType": "transformation",
       "category": "matching",
       "description": "Recalculate matching score based on input fields and iextract output prefix",
       "args": [
-        { "name": "config", "type": "map", "required": false, "description": "{ean_field, description_field, brand_field, extracted_prefix, output_field}" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": false,
+          "description": "{ean_field, description_field, brand_field, extracted_prefix, output_field}"
+        }
       ],
       "example": "- stage: enrichMatchingScore\n  args:\n    - { ean_field: \"EAN number\", extracted_prefix: \"prod_\", output_field: \"matching_score\" }"
     },
@@ -498,7 +915,12 @@
       "category": "use-case",
       "description": "Normalize price strings into price_numeric, price_currency, and price_<currency>",
       "args": [
-        { "name": "targetCurrency", "type": "string", "required": false, "description": "Target currency (default: USD)" }
+        {
+          "name": "targetCurrency",
+          "type": "string",
+          "required": false,
+          "description": "Target currency (default: USD)"
+        }
       ],
       "example": "- stage: priceNormalize\n  args: [\"EUR\"]"
     },
@@ -532,7 +954,12 @@
       "category": "analytics",
       "description": "Cluster real-estate listings using unsupervised learning (KMeans/DBSCAN). Produces cluster_id",
       "args": [
-        { "name": "config", "type": "map", "required": false, "description": "{algorithm, k, features, ...}" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": false,
+          "description": "{algorithm, k, features, ...}"
+        }
       ],
       "example": "- stage: propertyCluster\n  args:\n    - { algorithm: \"kmeans\", k: 5, features: [\"latitude\", \"longitude\", \"price_per_sqm\"] }"
     },
@@ -542,7 +969,12 @@
       "category": "analytics",
       "description": "Cluster using KMeans or GMM (ML variant)",
       "args": [
-        { "name": "config", "type": "map", "required": false, "description": "{algorithm, k, features, ...}" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": false,
+          "description": "{algorithm, k, features, ...}"
+        }
       ],
       "example": "- stage: propertyClusterML\n  args:\n    - { algorithm: \"gmm\", k: 4, features: [\"price_per_sqm\", \"area_sqm\"] }"
     },
@@ -561,7 +993,12 @@
       "category": "analytics",
       "description": "Compute technical indicators for financial time series",
       "args": [
-        { "name": "config", "type": "map", "required": false, "description": "Configuration map" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": false,
+          "description": "Configuration map"
+        }
       ],
       "example": "- stage: technicalIndicators\n  args: []"
     },
@@ -591,12 +1028,19 @@
     },
     {
       "name": "sql_query",
-      "aliases": ["sql"],
+      "aliases": [
+        "sql"
+      ],
       "extensionType": "transformation",
       "category": "analytics",
       "description": "Execute an arbitrary Spark SQL query against the current dataset (registered as temp view 'df'). Returns the query result as the new pipeline dataset.",
       "args": [
-        { "name": "query", "type": "string", "required": true, "description": "Spark SQL query. The inbound dataset is available as table 'df'. All columns are StringType." }
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Spark SQL query. The inbound dataset is available as table 'df'. All columns are StringType."
+        }
       ],
       "example": "- stage: sql_query\n  args: [\"SELECT era, COUNT(*) AS count FROM df GROUP BY era ORDER BY count DESC\"]"
     },
@@ -606,7 +1050,12 @@
       "category": "rag",
       "description": "Bulk-upsert the current DataFrame into a RAG index (LlamaCloud or Weaviate). Credentials are taken from cloud_credentials for the org. Passthrough for the upstream DataFrame.",
       "args": [
-        { "name": "config", "type": "map", "required": true, "description": "{ provider: llamacloud|weaviate, index_name: <name>, text_column: <col>, id_column?: <col>, metadata_columns?: csv|list, batch_size?: int }" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ provider: llamacloud|weaviate, index_name: <name>, text_column: <col>, id_column?: <col>, metadata_columns?: csv|list, batch_size?: int }"
+        }
       ],
       "example": "- stage: rag_ingest\n  args:\n    - provider: llamacloud\n      index_name: webrobot_kb\n      project_name: webrobot\n      text_column: content\n      id_column: url\n      metadata_columns: title,author,scraped_at,source_url\n      batch_size: 100"
     },
@@ -616,7 +1065,12 @@
       "category": "rag",
       "description": "For each row, run a RAG semantic search and append the top-k hits as a JSON column. Useful to enrich scraped rows with related knowledge-base entries.",
       "args": [
-        { "name": "config", "type": "map", "required": true, "description": "{ provider, index_name, question_column, top_k?, output_column?, filter_<k>?: <v>... }" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ provider, index_name, question_column, top_k?, output_column?, filter_<k>?: <v>... }"
+        }
       ],
       "example": "- stage: rag_query\n  args:\n    - provider: llamacloud\n      index_name: webrobot_kb\n      question_column: article_summary\n      top_k: 5\n      output_column: similar_articles\n      filter_category: news"
     },
@@ -626,7 +1080,12 @@
       "category": "rag",
       "description": "Drop (or tag) rows whose top-1 similarity against the RAG index exceeds a threshold. Used for re-scrape pipelines to skip already-ingested content.",
       "args": [
-        { "name": "config", "type": "map", "required": true, "description": "{ provider, index_name, text_column, similarity_threshold?, on_match?: drop|tag, match_column?: <col> }" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ provider, index_name, text_column, similarity_threshold?, on_match?: drop|tag, match_column?: <col> }"
+        }
       ],
       "example": "- stage: rag_dedup\n  args:\n    - provider: llamacloud\n      index_name: webrobot_kb\n      text_column: content\n      similarity_threshold: 0.92\n      on_match: drop"
     },
@@ -636,28 +1095,342 @@
       "category": "rag",
       "description": "Replace the current dataset with a single-row metrics snapshot of the RAG index. Useful as a final stage for index-health dashboards.",
       "args": [
-        { "name": "config", "type": "map", "required": true, "description": "{ provider, index_name }" }
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ provider, index_name }"
+        }
       ],
       "example": "- stage: rag_index_stats\n  args:\n    - provider: llamacloud\n      index_name: webrobot_kb"
     },
-    { "name": "load_parquet",     "extensionType": "source", "category": "connector", "description": "Load a Parquet file/dir as the current dataset (Spark-native columnar).",                        "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path, mergeSchema? }" }],                                                       "example": "- stage: load_parquet\n  args:\n    - path: s3a://wr-data/scrapes/" },
-    { "name": "save_parquet",     "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame as Parquet (passthrough sink).",                                       "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path, mode?, partitionBy?, compression? }" }],                                "example": "- stage: save_parquet\n  args:\n    - path: s3a://wr-data/output/\n      mode: overwrite\n      partitionBy: ingest_date" },
-    { "name": "load_json",        "extensionType": "source", "category": "connector", "description": "Load JSONL or multi-line JSON as the current dataset.",                                            "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path, multiline?, mode? }" }],                                                 "example": "- stage: load_json\n  args:\n    - path: s3a://wr-data/events/*.jsonl" },
-    { "name": "save_json",        "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame as JSON-lines.",                                                       "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path, mode?, partitionBy?, compression? }" }],                                "example": "- stage: save_json\n  args:\n    - path: s3a://wr-data/output/\n      mode: append" },
-    { "name": "save_avro",        "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame as Avro.",                                                              "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path, mode?, partitionBy?, compression? }" }],                                "example": "- stage: save_avro\n  args:\n    - path: s3a://wr-data/output/events.avro\n      mode: overwrite" },
-    { "name": "save_delta",       "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame as a Delta Lake table (ACID + time-travel via Delta tooling).",        "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path, mode?, partitionBy?, mergeSchema? }" }],                                "example": "- stage: save_delta\n  args:\n    - path: s3a://wr-lakehouse/scraped\n      mode: append" },
-    { "name": "save_bigquery",    "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame to a BigQuery table.",                                                  "args": [{ "name": "config", "type": "map", "required": true, "description": "{ table: project.dataset.table, mode?, writeMethod?, temporaryGcsBucket? }" }], "example": "- stage: save_bigquery\n  args:\n    - table: my-project.analytics.scraped_events\n      mode: append" },
-    { "name": "save_xml",         "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame as XML.",                                                               "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path, mode?, rowTag?, rootTag? }" }],                                          "example": "- stage: save_xml\n  args:\n    - path: s3a://wr-data/output/feed/\n      rowTag: item" },
-    { "name": "save_mongodb",     "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame to a MongoDB collection.",                                              "args": [{ "name": "config", "type": "map", "required": true, "description": "{ connection.uri, database, collection, mode? }" }],                            "example": "- stage: save_mongodb\n  args:\n    - connection.uri: mongodb+srv://user:pass@cluster/db\n      database: webrobot\n      collection: leads" },
-    { "name": "save_cassandra",   "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame to a Cassandra table.",                                                 "args": [{ "name": "config", "type": "map", "required": true, "description": "{ keyspace, table, mode?, spark.cassandra.connection.host? }" }],               "example": "- stage: save_cassandra\n  args:\n    - keyspace: webrobot\n      table: events" },
-    { "name": "save_elasticsearch","extensionType": "sink",  "category": "connector", "description": "Write the current DataFrame to an Elasticsearch index (`path` = index name).",                     "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path: <index>, mode?, es.nodes?, es.port?, es.net.http.auth.user/pass? }" }],"example": "- stage: save_elasticsearch\n  args:\n    - path: scraped_articles\n      es.nodes: es.internal" },
-    { "name": "save_kafka",       "extensionType": "sink",   "category": "connector", "description": "Publish DataFrame rows to a Kafka topic (DF must include a `value` column).",                        "args": [{ "name": "config", "type": "map", "required": true, "description": "{ kafka.bootstrap.servers, topic, mode? }" }],                                  "example": "- stage: save_kafka\n  args:\n    - kafka.bootstrap.servers: kafka:9092\n      topic: scraped_events" },
-    { "name": "save_iceberg",     "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame as an Apache Iceberg table.",                                            "args": [{ "name": "config", "type": "map", "required": true, "description": "{ path: <catalog.db.table>, mode?, partitionBy? }" }],                          "example": "- stage: save_iceberg\n  args:\n    - path: local.db.scraped_events\n      mode: append" },
-    { "name": "save_db",          "extensionType": "sink",   "category": "connector", "description": "Generic JDBC writer (any driver). Use save_postgres/save_mysql for DX wrappers.",                  "args": [{ "name": "config", "type": "map", "required": true, "description": "{ url?, dbtable, user?, password?, mode?, driver?, batchsize?, truncate? }" }],"example": "- stage: save_db\n  args:\n    - url: jdbc:postgresql://host:5432/db\n      dbtable: public.events\n      user: writer\n      password: ${DB_PASSWORD}\n      mode: append" },
-    { "name": "load_postgres",    "extensionType": "source", "category": "connector", "description": "Load a Postgres table (auto JDBC URL from host+port+database, defaults env fallback).",            "args": [{ "name": "config", "type": "map", "required": true, "description": "{ host?, port?, database?, dbtable, user?, password?, partitionColumn?, lowerBound?, upperBound?, numPartitions?, fetchsize? }" }],"example": "- stage: load_postgres\n  args:\n    - host: my-pg.internal\n      database: webrobotdb\n      dbtable: public.scraped_rows" },
-    { "name": "save_postgres",    "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame to a Postgres table.",                                                  "args": [{ "name": "config", "type": "map", "required": true, "description": "{ host?, port?, database?, dbtable, user?, password?, mode?, batchsize?, truncate? }" }],"example": "- stage: save_postgres\n  args:\n    - host: my-pg.internal\n      database: webrobotdb\n      dbtable: public.leads\n      mode: append" },
-    { "name": "load_mysql",       "extensionType": "source", "category": "connector", "description": "Load a MySQL table (auto JDBC URL from host+port+database, port defaults to 3306).",               "args": [{ "name": "config", "type": "map", "required": true, "description": "{ host?, port?, database?, dbtable, user?, password?, ...partition tuning }" }],"example": "- stage: load_mysql\n  args:\n    - host: mysql.internal\n      database: analytics\n      dbtable: orders" },
-    { "name": "save_mysql",       "extensionType": "sink",   "category": "connector", "description": "Write the current DataFrame to a MySQL table.",                                                     "args": [{ "name": "config", "type": "map", "required": true, "description": "{ host?, port?, database?, dbtable, user?, password?, mode?, batchsize?, truncate? }" }],"example": "- stage: save_mysql\n  args:\n    - host: mysql.internal\n      database: analytics\n      dbtable: leads\n      mode: append" }
+    {
+      "name": "load_parquet",
+      "extensionType": "source",
+      "category": "connector",
+      "description": "Load a Parquet file/dir as the current dataset (Spark-native columnar).",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path, mergeSchema? }"
+        }
+      ],
+      "example": "- stage: load_parquet\n  args:\n    - path: s3a://wr-data/scrapes/"
+    },
+    {
+      "name": "save_parquet",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame as Parquet (passthrough sink).",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path, mode?, partitionBy?, compression? }"
+        }
+      ],
+      "example": "- stage: save_parquet\n  args:\n    - path: s3a://wr-data/output/\n      mode: overwrite\n      partitionBy: ingest_date"
+    },
+    {
+      "name": "load_json",
+      "extensionType": "source",
+      "category": "connector",
+      "description": "Load JSONL or multi-line JSON as the current dataset.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path, multiline?, mode? }"
+        }
+      ],
+      "example": "- stage: load_json\n  args:\n    - path: s3a://wr-data/events/*.jsonl"
+    },
+    {
+      "name": "save_json",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame as JSON-lines.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path, mode?, partitionBy?, compression? }"
+        }
+      ],
+      "example": "- stage: save_json\n  args:\n    - path: s3a://wr-data/output/\n      mode: append"
+    },
+    {
+      "name": "save_avro",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame as Avro.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path, mode?, partitionBy?, compression? }"
+        }
+      ],
+      "example": "- stage: save_avro\n  args:\n    - path: s3a://wr-data/output/events.avro\n      mode: overwrite"
+    },
+    {
+      "name": "save_delta",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame as a Delta Lake table (ACID + time-travel via Delta tooling).",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path, mode?, partitionBy?, mergeSchema? }"
+        }
+      ],
+      "example": "- stage: save_delta\n  args:\n    - path: s3a://wr-lakehouse/scraped\n      mode: append"
+    },
+    {
+      "name": "save_bigquery",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame to a BigQuery table.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ table: project.dataset.table, mode?, writeMethod?, temporaryGcsBucket? }"
+        }
+      ],
+      "example": "- stage: save_bigquery\n  args:\n    - table: my-project.analytics.scraped_events\n      mode: append"
+    },
+    {
+      "name": "save_xml",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame as XML.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path, mode?, rowTag?, rootTag? }"
+        }
+      ],
+      "example": "- stage: save_xml\n  args:\n    - path: s3a://wr-data/output/feed/\n      rowTag: item"
+    },
+    {
+      "name": "save_mongodb",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame to a MongoDB collection.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ connection.uri, database, collection, mode? }"
+        }
+      ],
+      "example": "- stage: save_mongodb\n  args:\n    - connection.uri: mongodb+srv://user:pass@cluster/db\n      database: webrobot\n      collection: leads"
+    },
+    {
+      "name": "save_cassandra",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame to a Cassandra table.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ keyspace, table, mode?, spark.cassandra.connection.host? }"
+        }
+      ],
+      "example": "- stage: save_cassandra\n  args:\n    - keyspace: webrobot\n      table: events"
+    },
+    {
+      "name": "save_elasticsearch",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame to an Elasticsearch index (`path` = index name).",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path: <index>, mode?, es.nodes?, es.port?, es.net.http.auth.user/pass? }"
+        }
+      ],
+      "example": "- stage: save_elasticsearch\n  args:\n    - path: scraped_articles\n      es.nodes: es.internal"
+    },
+    {
+      "name": "save_kafka",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Publish DataFrame rows to a Kafka topic (DF must include a `value` column).",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ kafka.bootstrap.servers, topic, mode? }"
+        }
+      ],
+      "example": "- stage: save_kafka\n  args:\n    - kafka.bootstrap.servers: kafka:9092\n      topic: scraped_events"
+    },
+    {
+      "name": "save_iceberg",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame as an Apache Iceberg table.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ path: <catalog.db.table>, mode?, partitionBy? }"
+        }
+      ],
+      "example": "- stage: save_iceberg\n  args:\n    - path: local.db.scraped_events\n      mode: append"
+    },
+    {
+      "name": "save_db",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Generic JDBC writer (any driver). Use save_postgres/save_mysql for DX wrappers.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ url?, dbtable, user?, password?, mode?, driver?, batchsize?, truncate? }"
+        }
+      ],
+      "example": "- stage: save_db\n  args:\n    - url: jdbc:postgresql://host:5432/db\n      dbtable: public.events\n      user: writer\n      password: ${DB_PASSWORD}\n      mode: append"
+    },
+    {
+      "name": "load_postgres",
+      "extensionType": "source",
+      "category": "connector",
+      "description": "Load a Postgres table (auto JDBC URL from host+port+database, defaults env fallback).",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ host?, port?, database?, dbtable, user?, password?, partitionColumn?, lowerBound?, upperBound?, numPartitions?, fetchsize? }"
+        }
+      ],
+      "example": "- stage: load_postgres\n  args:\n    - host: my-pg.internal\n      database: webrobotdb\n      dbtable: public.scraped_rows"
+    },
+    {
+      "name": "save_postgres",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame to a Postgres table.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ host?, port?, database?, dbtable, user?, password?, mode?, batchsize?, truncate? }"
+        }
+      ],
+      "example": "- stage: save_postgres\n  args:\n    - host: my-pg.internal\n      database: webrobotdb\n      dbtable: public.leads\n      mode: append"
+    },
+    {
+      "name": "load_mysql",
+      "extensionType": "source",
+      "category": "connector",
+      "description": "Load a MySQL table (auto JDBC URL from host+port+database, port defaults to 3306).",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ host?, port?, database?, dbtable, user?, password?, ...partition tuning }"
+        }
+      ],
+      "example": "- stage: load_mysql\n  args:\n    - host: mysql.internal\n      database: analytics\n      dbtable: orders"
+    },
+    {
+      "name": "save_mysql",
+      "extensionType": "sink",
+      "category": "connector",
+      "description": "Write the current DataFrame to a MySQL table.",
+      "args": [
+        {
+          "name": "config",
+          "type": "map",
+          "required": true,
+          "description": "{ host?, port?, database?, dbtable, user?, password?, mode?, batchsize?, truncate? }"
+        }
+      ],
+      "example": "- stage: save_mysql\n  args:\n    - host: mysql.internal\n      database: analytics\n      dbtable: leads\n      mode: append"
+    },
+    {
+      "name": "resilientFetch",
+      "aliases": [
+        "fetch_resilient",
+        "wget_or_visit"
+      ],
+      "extensionType": "source",
+      "category": "crawling",
+      "description": "Resilient fetch of a URL: tries cheap HTTP (wget) first, escalates to the browser (visit, Camoufox) only if blocked/empty, and tolerates a source that still fails (its branch drops, the job does not abort). Use as the per-source fetch.",
+      "args": [
+        {
+          "name": "urlExtractor",
+          "type": "string",
+          "required": false,
+          "description": "URL literal or $column (default: $url)"
+        }
+      ],
+      "example": "- stage: resilientFetch\n  args: [\"https://example.com/article\"]"
+    },
+    {
+      "name": "resilientJoin",
+      "aliases": [],
+      "extensionType": "transform",
+      "category": "crawling",
+      "description": "Follow links for each row (like visitJoin) with resilient fetch: wget→visit escalation + tolerance on each followed link.",
+      "args": [
+        {
+          "name": "linkSelector",
+          "type": "string",
+          "required": true,
+          "description": "CSS selector for links to follow"
+        }
+      ],
+      "example": "- stage: resilientJoin\n  args: [\"a.detail\"]"
+    },
+    {
+      "name": "resilientExplore",
+      "aliases": [],
+      "extensionType": "transform",
+      "category": "crawling",
+      "description": "BFS crawl following a selector (like visitExplore) with resilient fetch: wget→visit escalation + tolerance on each hop.",
+      "args": [
+        {
+          "name": "linkSelector",
+          "type": "string",
+          "required": true,
+          "description": "CSS selector for links"
+        },
+        {
+          "name": "depth",
+          "type": "integer",
+          "required": false,
+          "description": "hops to follow (default 1)"
+        }
+      ],
+      "example": "- stage: resilientExplore\n  args: [\"a[rel=next]\", 1]"
+    }
   ],
   "actions": [
     {
@@ -665,7 +1438,11 @@
       "description": "Click on an element matching a CSS selector or natural-language description",
       "usage": "\"click accept cookies button\"",
       "params": [
-        { "name": "target", "type": "string", "description": "CSS selector or natural language description of the element to click" }
+        {
+          "name": "target",
+          "type": "string",
+          "description": "CSS selector or natural language description of the element to click"
+        }
       ],
       "examples": [
         "click accept cookies button",
@@ -679,8 +1456,16 @@
       "description": "Type text into an input field (clears the field first)",
       "usage": "\"type 'search term' in the search box\"",
       "params": [
-        { "name": "text", "type": "string", "description": "Text to type" },
-        { "name": "target", "type": "string", "description": "Target input element (selector or natural language)" }
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Text to type"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Target input element (selector or natural language)"
+        }
       ],
       "examples": [
         "type 'laptop' in the search input",
@@ -693,8 +1478,16 @@
       "description": "Scroll the page or an element to trigger lazy-loading or pagination",
       "usage": "\"scroll down to load more results\"",
       "params": [
-        { "name": "direction", "type": "string", "description": "up | down | left | right (default: down)" },
-        { "name": "amount", "type": "string", "description": "Pixels to scroll, or 'bottom' for full scroll (default: one viewport)" }
+        {
+          "name": "direction",
+          "type": "string",
+          "description": "up | down | left | right (default: down)"
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "description": "Pixels to scroll, or 'bottom' for full scroll (default: one viewport)"
+        }
       ],
       "examples": [
         "scroll down to load more products",
@@ -708,7 +1501,11 @@
       "description": "Wait for an element to appear, a condition to be met, or a fixed time",
       "usage": "\"wait for results to load\"",
       "params": [
-        { "name": "target", "type": "string", "description": "CSS selector, natural language condition, or milliseconds" }
+        {
+          "name": "target",
+          "type": "string",
+          "description": "CSS selector, natural language condition, or milliseconds"
+        }
       ],
       "examples": [
         "wait for .product-list to appear",
@@ -722,8 +1519,16 @@
       "description": "Select an option from a <select> dropdown element",
       "usage": "\"select 'Italy' from the country dropdown\"",
       "params": [
-        { "name": "value", "type": "string", "description": "Option value or visible text to select" },
-        { "name": "target", "type": "string", "description": "Dropdown selector or description" }
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Option value or visible text to select"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Dropdown selector or description"
+        }
       ],
       "examples": [
         "select 'Italy' from the country dropdown",
@@ -736,7 +1541,11 @@
       "description": "Hover the mouse over an element to trigger tooltip, menu or lazy-load",
       "usage": "\"hover over the product image\"",
       "params": [
-        { "name": "target", "type": "string", "description": "Element to hover over" }
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Element to hover over"
+        }
       ],
       "examples": [
         "hover over the product image",
@@ -749,7 +1558,11 @@
       "description": "Navigate the browser to a specific URL or relative path",
       "usage": "\"navigate to the next page\"",
       "params": [
-        { "name": "url", "type": "string", "description": "Absolute URL, relative path, or $column reference" }
+        {
+          "name": "url",
+          "type": "string",
+          "description": "Absolute URL, relative path, or $column reference"
+        }
       ],
       "examples": [
         "navigate to the next page",
@@ -762,7 +1575,11 @@
       "description": "Submit a form by pressing Enter or clicking the submit button",
       "usage": "\"submit the search form\"",
       "params": [
-        { "name": "target", "type": "string", "description": "Form or submit button selector (optional — defaults to active form)" }
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Form or submit button selector (optional — defaults to active form)"
+        }
       ],
       "examples": [
         "submit the search form",
@@ -775,7 +1592,11 @@
       "description": "Execute arbitrary JavaScript in the page context for advanced interactions",
       "usage": "\"eval window.scrollTo(0, document.body.scrollHeight)\"",
       "params": [
-        { "name": "script", "type": "string", "description": "JavaScript expression or statement to execute in the browser" }
+        {
+          "name": "script",
+          "type": "string",
+          "description": "JavaScript expression or statement to execute in the browser"
+        }
       ],
       "examples": [
         "eval window.scrollTo(0, document.body.scrollHeight)",

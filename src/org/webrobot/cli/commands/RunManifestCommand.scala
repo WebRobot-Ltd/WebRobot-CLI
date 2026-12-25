@@ -110,7 +110,7 @@ class ManifestGetCommand extends BaseSubCommand {
   @Parameters(index = "1", description = Array("ID o nome della risorsa"))
   private var nameOrId: String = ""
 
-  @Opt(names = Array("-o", "--output"), description = Array("File di output (default: stdout)"))
+  @Opt(names = Array("-o", "--output-file"), description = Array("File di output (default: stdout)"))
   private var outputFile: String = ""
 
   override def startRun(): Unit = {
@@ -134,7 +134,7 @@ class ManifestGetCommand extends BaseSubCommand {
 @Command(name = "init", sortOptions = false, description = Array("Crea un manifest YAML di esempio pronto da editare."))
 class ManifestInitCommand extends BaseSubCommand {
 
-  @Opt(names = Array("-o", "--output"), description = Array("File di output (default: webrobot-manifest.yaml)"))
+  @Opt(names = Array("-o", "--output-file"), description = Array("File di output (default: webrobot-manifest.yaml)"))
   private var outputFile: String = "webrobot-manifest.yaml"
 
   @Opt(names = Array("--template"), description = Array("Template: blank|pipeline|full (default: blank)"))
