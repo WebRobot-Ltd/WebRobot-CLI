@@ -50,11 +50,11 @@ start with `--yes`.
 ## Build
 
 ```bash
-mvn package -DskipTests -Drevision=0.4.0
-java -jar target/webrobot-cli-0.4.0-uber.jar --help
+mvn package -DskipTests -Drevision=0.4.1
+java -jar target/webrobot-cli-0.4.1-uber.jar --help
 ```
 
-A release is made by pushing a tag, for example `v0.4.0`.
+A release is made by pushing a tag, for example `v0.4.1`.
 
 ## Help
 

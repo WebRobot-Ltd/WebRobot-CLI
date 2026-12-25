@@ -41,7 +41,7 @@ import org.webrobot.cli.commands.{
 @Command(
   name = "webrobot",
   mixinStandardHelpOptions = true,
-  version = Array("webrobot-cli 0.4"),
+  version = Array("webrobot-cli 0.4.1"),
   sortOptions = false,
   description = Array(
     "CLI WebRobot — allineata all'API https://api.webrobot.eu.",
