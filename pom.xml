@@ -181,6 +181,7 @@
         </dependencies>
     </dependencyManagement>
 
+    <!-- Minimum versions without known vulnerabilities (OSV, 2026-12-25): do not lower them. -->
     <dependencies>
 
         <dependency>
